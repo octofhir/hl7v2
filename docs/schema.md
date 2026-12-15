@@ -111,7 +111,7 @@ profile, `View::segments()` iterates source leaves, and `Occurrence::profile()` 
 `FieldSchema::check_catalog` verifies all bindings before activation. Closed caller-defined code
 sets are available as scalar datatypes. Conditional/external terminology checks,
 profile registration and logical FML models remain separate stages. The acquisition,
-rights/provenance and completeness gates in the [implementation plan](implementation-plan.md)
+rights/provenance and completeness gates in the [implementation plan](https://github.com/octofhir/hl7v2/blob/main/docs/implementation-plan.md)
 remain open. This module establishes a reusable structural engine, not an HL7 conformance claim.
 
 With `--features schema-package`, the schema benchmark also times package compilation and

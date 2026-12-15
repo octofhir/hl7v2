@@ -1,6 +1,6 @@
 # ER7 wire core
 
-`octofhir-hl7v2` implements an original, schema-free ER7 parser and editor with no dependencies in the default library. Explicit [numeric/date views](scalars.md), [caller-supplied schema grouping](schema.md), [MLLP framing](mllp.md), [ACKs](ack.md), optional Tokio [async connections](transport.md) and PostgreSQL [custody](inbox.md) are available separately. Versioned schema catalogs, FHIR conversion and clinical processing remain planned. See the [architecture](architecture.md) and [implementation plan](implementation-plan.md).
+`octofhir-hl7v2` implements an original, schema-free ER7 parser and editor with no dependencies in the default library. Explicit [numeric/date views](scalars.md), [caller-supplied schema grouping](schema.md), [MLLP framing](mllp.md), [ACKs](ack.md), optional Tokio [async connections](transport.md) and PostgreSQL [custody](inbox.md) are available separately. Versioned schema catalogs, FHIR conversion and clinical processing remain planned. See the [architecture](https://github.com/octofhir/hl7v2/blob/main/docs/architecture.md) and [implementation plan](https://github.com/octofhir/hl7v2/blob/main/docs/implementation-plan.md).
 
 ## Representation and access
 
@@ -54,7 +54,7 @@ cargo run --offline --example inspect -- tests/fixtures/adt.er7
 cargo bench --offline --bench wire
 ```
 
-Six initial integration tests cover source retention, positions/presence, escapes, input/resource failures, patch conflicts and generated inputs. Three creation scenarios cover sparse ordering and budgets; five scalar scenarios cover numeric/temporal/TS semantics. Generated checks use 10,000 byte inputs and 2,000 scalar replacement/creation round trips with shuffled delimiters. A separate [coverage-guided fuzz harness](../fuzz/README.md) checks wire/edit/TS/creation/ACK and MLLP invariants with AddressSanitizer; CI runs bounded smoke campaigns. Fixture origin, license, lengths and digests are recorded in the [manifest](../tests/fixtures/manifest.json).
+Six initial integration tests cover source retention, positions/presence, escapes, input/resource failures, patch conflicts and generated inputs. Three creation scenarios cover sparse ordering and budgets; five scalar scenarios cover numeric/temporal/TS semantics. Generated checks use 10,000 byte inputs and 2,000 scalar replacement/creation round trips with shuffled delimiters. A separate [coverage-guided fuzz harness](https://github.com/octofhir/hl7v2/blob/main/fuzz/README.md) checks wire/edit/TS/creation/ACK and MLLP invariants with AddressSanitizer; CI runs bounded smoke campaigns. Fixture origin, license, lengths and digests are recorded in the [manifest](../tests/fixtures/manifest.json).
 
 The benchmark separates message parsing/indexing, lexical decimal/DTM parsing, serialization of prepared sparse patches, and patch preparation + serialization + reindexing. Correctness checks run before timing. The edit case changes one field, creates nested positions and explicit null, and checks that untouched segments match. Prepared serialization excludes source parsing, patch preparation and reindexing; the combined edit case excludes only initial source parsing. Timings include allocations on their respective paths but do not count allocations or measure peak memory. They exclude schema validation, transport and durability.
 

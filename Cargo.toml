@@ -10,6 +10,12 @@ repository = "https://github.com/octofhir/hl7v2"
 readme = "README.md"
 keywords = ["hl7", "hl7v2", "er7", "healthcare"]
 categories = ["parser-implementations"]
+include = [
+    "/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE-MIT", "/LICENSE-APACHE",
+    "/src/**/*.rs", "/migrations/*.sql", "/examples/*.rs", "/benches/*.rs", "/tests/**/*.rs",
+    "/tests/fixtures/*.er7", "/tests/fixtures/*.bin", "/tests/fixtures/manifest.json",
+    "/docs/*.md", "!/docs/architecture.md", "!/docs/implementation-plan.md",
+]
 
 [lib]
 name = "octofhir_hl7v2"

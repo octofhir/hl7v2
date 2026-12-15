@@ -83,7 +83,7 @@ and field compilers. Existing grammar and datatype restrictions still apply.
 A digest establishes content identity against an expected value, not authenticity, legal rights or
 standard conformance. Source digests are declared evidence; this API does not fetch/verify source
 files or their terms. It has no signatures, package registry, standards-artifact import, overlays, terminology
-or broader conditional-rule support. Those gates remain explicit in the [implementation plan](implementation-plan.md).
+or broader conditional-rule support. Those gates remain explicit in the [implementation plan](https://github.com/octofhir/hl7v2/blob/main/docs/implementation-plan.md).
 
 ## File persistence and ownership
 
